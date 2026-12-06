@@ -1,0 +1,46 @@
+# Allow all compliant search engine crawlers
+User-agent: *
+Allow: /
+
+# OpenAI - ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic - Claude Search
+User-agent: Claude-SearchBot
+Allow: /
+
+# Anthropic - Claude user-requested browsing
+User-agent: Claude-User
+Allow: /
+
+# Perplexity Search
+User-agent: PerplexityBot
+Allow: /
+
+# Perplexity user-requested browsing
+User-agent: Perplexity-User
+Allow: /
+
+# Google Search, Gemini search discovery and AI Overviews
+User-agent: Googlebot
+Allow: /
+
+# Microsoft Bing and Copilot discovery
+User-agent: Bingbot
+Allow: /
+
+# Meta AI search visibility
+User-agent: meta-webindexer
+Allow: /
+
+
+# Facebook, Instagram and Messenger link previews
+User-agent: facebookexternalhit
+Allow: /
+
+# Meta AI training / product indexing (optional)
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://dhivakar-t-portfolio.web.app/sitemap.xml

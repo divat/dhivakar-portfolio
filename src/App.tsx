@@ -1,5 +1,35 @@
+import { useEffect, useState } from 'react'
+import {
+  ArrowUpRight,
+  Boxes,
+  Cable,
+  ChevronDown,
+  ChevronUp,
+  Code2,
+  Database,
+  Download,
+  GitBranch,
+  Mail,
+  Moon,
+  Network,
+  Phone,
+  Sun,
+  Users,
+  Workflow,
+} from 'lucide-react'
+import {
+  SiApachekafka,
+  SiDocker,
+  SiSpring,
+  SiSpringboot,
+} from 'react-icons/si'
 
-import { useState } from 'react'
+import {
+  FaJava,
+  FaLinkedin,
+  FaGithub,
+} from 'react-icons/fa'
+
 import './App.css'
 
 const navigation = [
@@ -25,9 +55,24 @@ const skills = [
   'Enterprise Integration',
   'Docker & Kubernetes',
   'Technical Leadership',
-  'Kafka'
+  'Kafka',
 ]
 
+const skillIcons = [
+  FaJava,
+  SiSpring,
+  SiSpringboot,
+  Code2,
+  Boxes,
+  Network,
+  GitBranch,
+  Database,
+  Workflow,
+  Cable,
+  SiDocker,
+  Users,
+  SiApachekafka,
+]
 
 const experience = [
   {
@@ -77,7 +122,7 @@ const experience = [
   },
   {
     company: 'Kyyba India Pvt Ltd',
-    role: 'Senior Software Engineer',
+    role: 'Technical Lead | Solution Architect',
     duration: 'October 2018 – September 2023',
     project: 'BEACON Eligibility System',
     description:
@@ -154,7 +199,6 @@ const experience = [
     earlier: true,
   },
 ]
-
 
 const domains = [
   {
@@ -375,7 +419,6 @@ const insights = [
   },
 ]
 
-
 const publishedArticles = [
   {
     category: 'JAVA & SPRING BOOT',
@@ -432,9 +475,38 @@ const publishedArticles = [
   },
 ]
 
-
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const savedTheme = localStorage.getItem('portfolio-theme')
+
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      return savedTheme
+    }
+
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light'
+  })
+
+  const [showEarlierExperience, setShowEarlierExperience] = useState(false)
+  const [expandedProjects, setExpandedProjects] = useState<string[]>([])
+  const [showAllInsights, setShowAllInsights] = useState(false)
+  const [showAllArticles, setShowAllArticles] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
+
+  const toggleProject = (projectNumber: string) => {
+    setExpandedProjects((current) =>
+      current.includes(projectNumber)
+        ? current.filter((number) => number !== projectNumber)
+        : [...current, projectNumber],
+    )
+  }
 
   return (
     <div className="site-shell">
@@ -469,7 +541,39 @@ function App() {
               {item}
             </a>
           ))}
+          
         </nav>
+
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={() =>
+            setTheme((current) =>
+              current === 'light' ? 'dark' : 'light',
+            )
+          }
+          aria-label={
+            theme === 'light'
+              ? 'Switch to dark mode'
+              : 'Switch to light mode'
+          }
+          aria-pressed={theme === 'dark'}
+          title={
+            theme === 'light'
+              ? 'Switch to dark mode'
+              : 'Switch to light mode'
+          }
+        >
+          <span className="theme-toggle-track">
+            <span className="theme-toggle-thumb">
+              {theme === 'light' ? (
+                <Moon size={13} />
+              ) : (
+                <Sun size={13} />
+              )}
+            </span>
+          </span>
+        </button>
 
         <a className="header-cta" href="#contact">
           Let&apos;s talk ↗
@@ -508,10 +612,19 @@ function App() {
 
             <div className="actions">
               <a className="btn primary" href="#experience">
-                Explore my engineering experience ↗
+                Explore my engineering experience <ArrowUpRight size={16} />
               </a>
+
               <a className="btn secondary" href="#contact">
                 Discuss a software project
+              </a>
+
+              <a
+                className="btn secondary"
+                href="/assets/documents/Dhivakar-T-Resume.pdf"
+                download="Dhivakar-T-Resume.pdf"
+              >
+                Download Resume <Download size={16} />
               </a>
             </div>
 
@@ -530,9 +643,14 @@ function App() {
             <div className="orbit">
               <div className="ring ring-a" />
               <div className="ring ring-b" />
-              <div className="core">
-                D<span>.</span>
+
+              <div className="core hero-photo-frame">
+                <img
+                  src="/assets/images/Dhivakar_T.jpg"
+                  alt="Portrait of Dhivakar Thiyagarajan"
+                />
               </div>
+
               <b className="node n1">API</b>
               <b className="node n2">SYS</b>
               <b className="node n3">AI</b>
@@ -672,19 +790,22 @@ function App() {
                 </h2>
               </div>
               <p>
-                A practical engineering toolkit shaped by enterprise
-                application development, backend systems and integration.
+                {/*A practical engineering toolkit shaped by enterprise
+                application development, backend systems and integration.*/ }
               </p>
             </div>
 
             <div className="skills">
-              {skills.map((skill, index) => (
-                <div key={skill}>
-                  <small>{String(index + 1).padStart(2, '0')}</small>
-                  <b>{skill}</b>
-                  <span>↗</span>
-                </div>
-              ))}
+              {skills.map((skill, index) => {
+                const SkillIcon = skillIcons[index]
+
+                return (
+                  <div key={skill} className="skill-item">
+                    <SkillIcon size={21} aria-hidden="true" />
+                    <b>{skill}</b>
+                  </div>
+                )
+              })}
             </div>
 
             <div className="ai-focus">
@@ -716,7 +837,8 @@ function App() {
             </div>
             <p>
               A professional journey across banking, financial services,
-              government applications, publishing and enterprise product development.
+              government applications, publishing and enterprise product
+              development.
             </p>
           </div>
 
@@ -818,47 +940,64 @@ function App() {
           </div>
 
           <div className="career-timeline">
-            {experience.map((item, index) => (
-              <article
-                className={`career-entry ${item.earlier ? 'career-entry-compact' : ''}`}
-                key={item.company}
-              >
-                <div className="career-marker">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                </div>
+            {experience
+              .filter((_, index) => index < 3 || showEarlierExperience)
+              .map((item, index) => (
+                <article
+                  className={`career-entry ${item.earlier ? 'career-entry-compact' : ''}`}
+                  key={item.company}
+                >
+                  <div className="career-marker">
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                  </div>
 
-                <div className="career-card">
-                  <div className="career-card-top">
-                    <div>
-                      <h4>{item.company}</h4>
-                      <span className="career-role">{item.role}</span>
+                  <div className="career-card">
+                    <div className="career-card-top">
+                      <div>
+                        <h4>{item.company}</h4>
+                        <span className="career-role">{item.role}</span>
+                      </div>
+                      <span className="career-date">{item.duration}</span>
                     </div>
-                    <span className="career-date">{item.duration}</span>
-                  </div>
 
-                  <div className="career-project">
-                    {item.project}
-                  </div>
+                    <div className="career-project">{item.project}</div>
 
-                  <p className="career-description">{item.description}</p>
+                    <p className="career-description">{item.description}</p>
 
-                  {item.responsibilities.length > 0 && (
-                    <ul className="career-contributions">
-                      {item.responsibilities.map((responsibility) => (
-                        <li key={responsibility}>{responsibility}</li>
+                    {item.responsibilities.length > 0 && (
+                      <ul className="career-contributions">
+                        {item.responsibilities.map((responsibility) => (
+                          <li key={responsibility}>{responsibility}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <div className="tags career-tags">
+                      {item.technologies.map((technology) => (
+                        <span key={technology}>{technology}</span>
                       ))}
-                    </ul>
-                  )}
-
-                  <div className="tags career-tags">
-                    {item.technologies.map((technology) => (
-                      <span key={technology}>{technology}</span>
-                    ))}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
           </div>
+
+          <button
+            className="expand-button"
+            type="button"
+            onClick={() => setShowEarlierExperience((current) => !current)}
+            aria-expanded={showEarlierExperience}
+          >
+            {showEarlierExperience ? (
+              <>
+                Show less <ChevronUp size={16} />
+              </>
+            ) : (
+              <>
+                Show earlier experience <ChevronDown size={16} />
+              </>
+            )}
+          </button>
         </section>
 
         {/* INDUSTRY DOMAINS */}
@@ -926,34 +1065,55 @@ function App() {
                   <h3>{project.title}</h3>
                   <p className="project-summary">{project.description}</p>
 
-                  <div className="project-detail-grid">
-                    <div>
-                      <h4>Business problem</h4>
-                      <p>{project.problem}</p>
-                    </div>
+                  <button
+                    className="expand-button project-expand-button"
+                    type="button"
+                    onClick={() => toggleProject(project.number)}
+                    aria-expanded={expandedProjects.includes(project.number)}
+                  >
+                    {expandedProjects.includes(project.number) ? (
+                      <>
+                        Hide technical details <ChevronUp size={16} />
+                      </>
+                    ) : (
+                      <>
+                        View technical details <ChevronDown size={16} />
+                      </>
+                    )}
+                  </button>
 
-                    <div>
-                      <h4>Scope / responsibilities</h4>
-                      <ul>
-                        {project.scope.map((item) => (
-                          <li key={item}>{item}</li>
+                  {expandedProjects.includes(project.number) && (
+                    <div className="project-expanded-content">
+                      <div className="project-detail-grid">
+                        <div>
+                          <h4>Business problem</h4>
+                          <p>{project.problem}</p>
+                        </div>
+
+                        <div>
+                          <h4>Scope / responsibilities</h4>
+                          <ul>
+                            {project.scope.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div className="project-architecture">
+                        <h4>Architecture & implementation</h4>
+                        <p>{project.architecture}</p>
+                      </div>
+
+                      <div className="tags">
+                        {project.technologies.map((technology) => (
+                          <span key={technology}>{technology}</span>
                         ))}
-                      </ul>
+                      </div>
+
+                      <p className="status-note">{project.note}</p>
                     </div>
-                  </div>
-
-                  <div className="project-architecture">
-                    <h4>Architecture & implementation</h4>
-                    <p>{project.architecture}</p>
-                  </div>
-
-                  <div className="tags">
-                    {project.technologies.map((technology) => (
-                      <span key={technology}>{technology}</span>
-                    ))}
-                  </div>
-
-                  <p className="status-note">{project.note}</p>
+                  )}
                 </div>
 
                 <b className="project-arrow">↗</b>
@@ -1013,13 +1173,32 @@ function App() {
 
           {/* Technical areas */}
           <div className="insights-grid">
-            {insights.map((item) => (
-              <article key={item.category}>
-                <small>{item.category}</small>
-                <h3>{item.description}</h3>
-              </article>
-            ))}
+            {insights
+              .filter((_, index) => index < 3 || showAllInsights)
+              .map((item) => (
+                <article key={item.category}>
+                  <small>{item.category}</small>
+                  <h3>{item.description}</h3>
+                </article>
+              ))}
           </div>
+
+          <button
+            className="expand-button"
+            type="button"
+            onClick={() => setShowAllInsights((current) => !current)}
+            aria-expanded={showAllInsights}
+          >
+            {showAllInsights ? (
+              <>
+                Show fewer topics <ChevronUp size={16} />
+              </>
+            ) : (
+              <>
+                Explore all technical topics <ChevronDown size={16} />
+              </>
+            )}
+          </button>
 
           {/* Published articles */}
           <div className="published-articles">
@@ -1032,26 +1211,45 @@ function App() {
             </div>
 
             <div className="articles-grid">
-              {publishedArticles.map((article) => (
-                <article key={article.url} className="article-card">
-                  <small>{article.category}</small>
+              {publishedArticles
+                .filter((_, index) => index < 4 || showAllArticles)
+                .map((article) => (
+                  <article key={article.url} className="article-card">
+                    <small>{article.category}</small>
+                    <h4>{article.title}</h4>
 
-                  <h4>{article.title}</h4>
-
-                  <div className="article-footer">
-                    <span>{article.platform}</span>
-                    <a
-                      href={article.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Read ${article.title} on LinkedIn`}
-                    >
-                      Read article <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
+                    <div className="article-footer">
+                      <span>{article.platform}</span>
+                      <a
+                        href={article.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Read ${article.title} on LinkedIn`}
+                      >
+                        Read article <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </article>
+                ))}
             </div>
+
+            <button
+              className="expand-button"
+              type="button"
+              onClick={() => setShowAllArticles((current) => !current)}
+              aria-expanded={showAllArticles}
+            >
+              {showAllArticles ? (
+                <>
+                  Show fewer articles <ChevronUp size={16} />
+                </>
+              ) : (
+                <>
+                  View all {publishedArticles.length} articles
+                  <ChevronDown size={16} />
+                </>
+              )}
+            </button>
           </div>
         </section>
 
@@ -1075,36 +1273,49 @@ function App() {
                 className="btn primary"
                 href="mailto:dhiva23@gmail.com?subject=Professional%20Opportunity"
               >
-                Career opportunities ↗
+                Career opportunities <ArrowUpRight size={16} />
               </a>
 
               <a
                 className="btn light-outline"
                 href="mailto:dhiva23@gmail.com?subject=Software%20Project%20Enquiry"
               >
-                Software project enquiry ↗
+                Software project enquiry <ArrowUpRight size={16} />
               </a>
 
-              <a
-                href="https://www.linkedin.com/in/dhivakart/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-              LinkedIn ↗
-            </a>
+              <div className="contact-details">
+                <p>
+                  <Mail size={17} />
+                  <a href="mailto:dhiva23@gmail.com">dhiva23@gmail.com</a>
+                </p>
 
-            <a
-              href="https://github.com/divat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >
-             GitHub ↗
-            </a>
+                <p>
+                  <Phone size={17} />
+                  <a href="tel:+919047544433">+91-9047544433</a>
+                </p>
+              </div>
 
-              {/* <small>
-                Replace YOUR_EMAIL_ADDRESS in both links with your
-                professional email address before publishing.
-              </small> */}
+              <div className="social-links">
+                <a
+                  href="https://www.linkedin.com/in/dhivakart/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                >
+                  <FaLinkedin size={21} />
+                  LinkedIn
+                </a>
+
+                <a
+                  href="https://github.com/divat/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                >
+                  <FaGithub size={21} />
+                  GitHub
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -1118,7 +1329,9 @@ function App() {
           </span>
         </a>
 
-        <p>Thoughtful engineering. Practical architecture. Meaningful outcomes.</p>
+        <p>
+          Thoughtful engineering. Practical architecture. Meaningful outcomes.
+        </p>
 
         <span>© {new Date().getFullYear()} Dhivakar Thiyagarajan</span>
       </footer>
